@@ -130,34 +130,8 @@ document.addEventListener("DOMContentLoaded", () => {
         smallInstruction.textContent =
             "Enjoy your birthday surprise.";
 
-        // Automatically extinguish candle after 10 seconds.
-        birthdaySong.addEventListener("ended", () => {
-    songFinished = true;
-
-    if (extinguished) return;
-
-    instructionText.textContent = "Make a wish!";
-
-    smallInstruction.textContent =
-        "Blow gently towards your microphone to put out the candle.";
-
-    // Start the 10-second countdown AFTER the song finishes.
-    backupTimer = setTimeout(() => {
-        extinguishCandle(true);
-    }, 5000);
-
-    startListeningWhenReady();
-});
-
-        // Start the song independently of the candle timer.
-        birthdaySong.currentTime = 0;
-
-        birthdaySong.play().catch((error) => {
-            console.error("Song playback error:", error);
-
-            smallInstruction.textContent =
-                "Your candle is lit. Make a wish!";
-        });
+        // Start the countdown after the song finishes.
+        backupTimer = null;
 
         // Prepare microphone.
         await prepareMicrophone();
@@ -166,10 +140,15 @@ document.addEventListener("DOMContentLoaded", () => {
             await audioContext.resume();
         }
 
-        // If the song has already ended, start listening.
-        if (songFinished) {
-            startListeningWhenReady();
-        }
+        // Start the birthday song.
+        birthdaySong.currentTime = 0;
+
+        birthdaySong.play().catch((error) => {
+            console.error("Song playback error:", error);
+
+            smallInstruction.textContent =
+                "Your candle is lit. Make a wish!";
+        });
     }
 
     // =================================
@@ -179,8 +158,10 @@ document.addEventListener("DOMContentLoaded", () => {
     async function prepareMicrophone() {
         if (microphoneReady) return true;
 
-        if (!navigator.mediaDevices ||
-            !navigator.mediaDevices.getUserMedia) {
+        if (
+            !navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia
+        ) {
             return false;
         }
 
@@ -261,6 +242,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             smallInstruction.textContent =
                 "Blow gently towards your microphone to put out the candle.";
+
+            // Automatic backup countdown.
+            backupTimer = setTimeout(() => {
+                extinguishCandle(true);
+            }, 5000);
         }
 
         startListeningWhenReady();
@@ -299,7 +285,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const volume = getMicrophoneVolume();
 
-        // Calibrate background noise.
         if (calibrationFrames < 40) {
             calibrationSamples.push(volume);
 
@@ -360,8 +345,6 @@ document.addEventListener("DOMContentLoaded", () => {
         smallInstruction.textContent =
             "May your birthday be filled with happiness.";
 
-        // Stop the song only if he blows out the candle manually.
-        // If the 10-second timer expires, let the song finish.
         if (!automatic) {
             birthdaySong.pause();
         }
@@ -383,7 +366,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // =================================
 
     continueButton.addEventListener("click", () => {
-        window.location.href = "games.html";
+        window.location.href = "games.html?v=" + Date.now();
     });
 
     // =================================
@@ -396,4 +379,3 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }, { once: true });
 });
-s
