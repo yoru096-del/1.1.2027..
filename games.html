@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collect the Seashells</title>
+    <link rel="stylesheet" href="../static/css/games.css">
+    <script src="../static/js/games.js" defer></script>
+</head>
+<body>
+<main class="game-page">
+    <header class="game-header">
+        <p class="eyebrow">A LITTLE SEASIDE ADVENTURE</p>
+        <h1>Collect the Seashells</h1>
+        <p class="subtitle"></p>
+    </header>
+
+    <section class="beach" id="beach">
+        <div class="game-counter">
+            <span>🐚</span>
+            <span id="shellCount">0 / 5</span>
+        </div>
+
+        <p class="game-instruction" id="instruction">
+            Find all five seashells and collect them!
+        </p>
+
+        <button class="shell shell-one" data-shell="1" aria-label="Collect seashell one">
+            <span class="shell-art shell-pink"></span>
+        </button>
+        <button class="shell shell-two" data-shell="2" aria-label="Collect seashell two">
+            <span class="shell-art shell-ivory"></span>
+        </button>
+        <button class="shell shell-three" data-shell="3" aria-label="Collect seashell three">
+            <span class="shell-art shell-peach"></span>
+        </button>
+        <button class="shell shell-four" data-shell="4" aria-label="Collect seashell four">
+            <span class="shell-art shell-lilac"></span>
+        </button>
+        <button class="shell shell-five" data-shell="5" aria-label="Collect seashell five">
+            <span class="shell-art shell-gold"></span>
+        </button>
+
+        <div class="bottle-area">
+            <div class="bottle-cork"></div>
+            <div class="bottle-mouth" id="bottleMouth"></div>
+
+            <div class="bottle" id="bottle">
+                <div class="bottle-water"></div>
+                <div class="bottle-sand"></div>
+                <div class="bottle-shells" id="bottleShells"></div>
+                <div class="bottle-shine shine-left"></div>
+                <div class="bottle-shine shine-right"></div>
+            </div>
+
+            <p class="bottle-label">Your little treasures</p>
+        </div>
+
+        <div class="completion-screen" id="completionScreen">
+            <div class="completion-card">
+                <div class="completion-icon">✧</div>
+                <p class="completion-small">A LITTLE TREASURE FOR YOU</p>
+                <h2>Wonderful!</h2>
+                <p>You've collected all five seashells!</p>
+                <p class="completion-note">Every little treasure has a story.</p>
+                <button id="continueButton">Continue</button>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

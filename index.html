@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Birthday Surprise</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/script.js" defer></script>
+</head>
+<body>
+    <main class="page">
+        <header class="heading">
+            <p class="eyebrow">A SPECIAL DAY</p>
+            <h1>Happy 21 th Birthday & 3 Yrs Anniversary</h1>
+            <p class="subtitle">There's something waiting for you...</p>
+        </header>
+
+        <section class="scene" id="scene">
+            <div class="cake-frame">
+                <img src="../static/images/cake.png"
+                     alt="Vintage birthday cake with white and blue roses"
+                     class="cake">
+
+                <div class="candle-target" id="candleTarget">
+                    <span class="flame" id="flame"></span>
+                </div>
+            </div>
+
+            <div class="matchbox" id="matchbox">
+                <div class="matchbox-label">
+                    <span>LIGHT</span>
+                    <span>THE MOMENT</span>
+                </div>
+                <div class="striking-strip" id="strikingStrip">
+                    STRIKE HERE
+                </div>
+            </div>
+
+            <div class="matchstick" id="matchstick"
+                 aria-label="Drag the matchstick">
+                <div class="match-head" id="matchHead"></div>
+                <div class="match-body"></div>
+            </div>
+        </section>
+
+        <section class="instructions">
+            <p id="instructionText">Take a matchstick from the box.</p>
+            <p id="smallInstruction">
+                Drag it across the striking strip to light it.
+            </p>
+        </section>
+
+        <button id="continueButton" class="continue-button" hidden>
+            Continue ♡
+        </button>
+
+        <audio id="birthdaySong"
+               src="../static/audio/birthday-song.mp3"
+               preload="auto"></audio>
+    </main>
+</body>
+</html>

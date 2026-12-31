@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete My Heart ♡</title>
+
+    <link rel="stylesheet" href="../static/css/heart.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../static/js/heart.js" defer></script>
+</head>
+
+<body>
+<main class="page-container">
+
+    <section class="hero">
+        <p class="eyebrow">A LITTLE PLACE FOR US</p>
+        <h1>Complete My Heart</h1>
+        <h2>with Your Words ♡</h2>
+        <div class="hero-image"></div>
+
+        <p class="intro-quote">
+            “There are a few things I'd love to hear from you…”
+        </p>
+
+        <p class="intro-description">
+            Take your time. There are no perfect answers.
+            I just want to hear what's in your heart.
+        </p>
+    </section>
+
+    <form id="heartForm" autocomplete="off">
+
+        <section class="question-section">
+            <div class="section-heading">
+                <h3>01 — OUR MEMORIES</h3>
+                <span>Write freely ♡</span>
+            </div>
+
+            <article class="question-card">
+                <span class="question-number">QUESTION 01</span>
+                <h4>Where did we first meet?</h4>
+                <p class="question-hint">Tell me what you remember about that day.</p>
+                <textarea name="question_1" placeholder="Write your answer here…" maxlength="3000" required></textarea>
+            </article>
+
+            <article class="question-card">
+                <span class="question-number">QUESTION 02</span>
+                <h4>What was the first gift I gave you?</h4>
+                <p class="question-hint">I wonder if you still remember it.</p>
+                <textarea name="question_2" placeholder="Write your answer here…" maxlength="3000" required></textarea>
+            </article>
+
+            <article class="question-card">
+                <span class="question-number">QUESTION 03</span>
+                <h4>What is one memory of us that you never want to forget?</h4>
+                <p class="question-hint">It can be a small moment or a special day.</p>
+                <textarea name="question_3" placeholder="Tell me about that memory…" maxlength="3000" required></textarea>
+            </article>
+
+            <article class="question-card">
+                <span class="question-number">QUESTION 04</span>
+                <h4>When did you first realise that I was special to you?</h4>
+                <p class="question-hint">Tell me what you remember feeling or thinking.</p>
+                <textarea name="question_4" placeholder="Write your answer here…" maxlength="3000" required></textarea>
+            </article>
+        </section>
+
+        <section class="question-section">
+            <div class="section-heading">
+                <h3>02 — FROM YOUR HEART</h3>
+                <span>Your own words ♡</span>
+            </div>
+
+            <article class="question-card">
+                <span class="question-number">QUESTION 05</span>
+                <h4>What do you appreciate most about me?</h4>
+                <p class="question-hint">Tell me something you genuinely appreciate.</p>
+                <textarea name="question_5" placeholder="Write your answer here…" maxlength="3000" required></textarea>
+            </article>
+
+            <article class="question-card">
+                <span class="question-number">QUESTION 06</span>
+                <h4>What is something you wish I understood better about you?</h4>
+                <p class="question-hint">You can be completely honest with me.</p>
+                <textarea name="question_6" placeholder="Tell me what you want me to understand…" maxlength="3000" required></textarea>
+            </article>
+
+            <article class="question-card">
+                <span class="question-number">QUESTION 07</span>
+                <h4>When we disagree or misunderstand each other, how should we handle it?</h4>
+                <p class="question-hint">Tell me how you think we can understand each other better.</p>
+                <textarea name="question_7" placeholder="Write your thoughts here…" maxlength="3000" required></textarea>
+            </article>
+
+            <article class="question-card">
+                <span class="question-number">QUESTION 08</span>
+                <h4>What is something new you'd love for us to experience together?</h4>
+                <p class="question-hint">It could be a place, an activity, or a simple moment.</p>
+                <textarea name="question_8" placeholder="Tell me your idea…" maxlength="3000" required></textarea>
+            </article>
+
+            <article class="question-card">
+                <span class="question-number">QUESTION 09</span>
+                <h4>How do you imagine our relationship growing in the future?</h4>
+                <p class="question-hint">Tell me what you hope for, in your own words.</p>
+                <textarea name="question_9" placeholder="Write your answer here…" maxlength="3000" required></textarea>
+            </article>
+        </section>
+
+        <section class="final-section">
+            <p class="final-eyebrow">A LITTLE MESSAGE FROM YOU</p>
+            <h2>One Last Thing…</h2>
+
+            <p class="final-question">
+                If you could leave one message inside my heart,
+                what would it say?
+            </p>
+
+            <textarea
+                id="finalMessage"
+                name="question_10"
+                placeholder="Write anything you want me to remember…"
+                maxlength="3000"
+                required
+            ></textarea>
+
+            <button type="submit" id="submitButton">
+                Send Your Words ♡
+            </button>
+
+            <p class="submit-note">
+                Thank you for filling my little heart.
+            </p>
+
+            <p id="statusMessage" aria-live="polite"></p>
+
+            <button type="button" id="openLetterButton" hidden>
+                Open Your Final Surprise ♡
+            </button>
+        </section>
+    </form>
+
+    <footer>
+        <span>Made with love ♡</span>
+    </footer>
+
+</main>
+</body>
+</html>
