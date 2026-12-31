@@ -1,4 +1,6 @@
+
 document.addEventListener("DOMContentLoaded", () => {
+
     const shells = document.querySelectorAll(".shell");
     const shellCount = document.getElementById("shellCount");
     const bottleMouth = document.getElementById("bottleMouth");
@@ -11,30 +13,41 @@ document.addEventListener("DOMContentLoaded", () => {
     let animating = false;
 
     function addShellToBottle(originalArt) {
+
         const shellContainer = document.createElement("span");
+
         shellContainer.classList.add("bottle-shell");
+
         shellContainer.appendChild(originalArt.cloneNode(true));
+
         bottleShells.appendChild(shellContainer);
     }
 
     function flyShellIntoBottle(shellButton) {
+
         return new Promise((resolve) => {
+
             const originalArt = shellButton.querySelector(".shell-art");
+
             const shellRect = originalArt.getBoundingClientRect();
             const mouthRect = bottleMouth.getBoundingClientRect();
 
             const flyingShell = originalArt.cloneNode(true);
+
             flyingShell.classList.add("flying-shell");
 
             flyingShell.style.left = `${shellRect.left}px`;
             flyingShell.style.top = `${shellRect.top}px`;
 
             document.body.appendChild(flyingShell);
+
             shellButton.style.visibility = "hidden";
 
             const endX =
                 mouthRect.left + mouthRect.width / 2 - shellRect.width / 2;
-            const endY = mouthRect.top + mouthRect.height / 2;
+
+            const endY =
+                mouthRect.top + mouthRect.height / 2;
 
             const animation = flyingShell.animate(
                 [
@@ -59,33 +72,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             animation.onfinish = () => {
+
                 flyingShell.remove();
+
                 addShellToBottle(originalArt);
+
                 resolve();
             };
         });
     }
 
     async function collectShell(shellButton) {
+
         if (
             shellButton.dataset.collected === "true" ||
             animating
-        ) return;
+        ) {
+            return;
+        }
 
         animating = true;
+
         shellButton.dataset.collected = "true";
         shellButton.disabled = true;
 
         await flyShellIntoBottle(shellButton);
 
         collectedShells++;
+
         shellCount.textContent = `${collectedShells} / 5`;
 
         if (collectedShells === 5) {
+
             instruction.textContent =
                 "You've found every little treasure!";
+
             completionScreen.classList.add("show");
+
         } else {
+
             instruction.textContent =
                 `${5 - collectedShells} more little treasures to find!`;
         }
@@ -94,7 +119,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     shells.forEach(shell => {
-        shell.addEventListener("click", () => collectShell(shell));
+
+        shell.addEventListener("click", () => {
+            collectShell(shell);
+        });
+
     });
 
     continueButton.addEventListener("click", () => {
@@ -102,4 +131,5 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     shellCount.textContent = "0 / 5";
+
 });
