@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -83,6 +84,8 @@ body {
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
 }
 
+/* SHELLS */
+
 .shell {
     position: absolute;
     width: 34px;
@@ -90,11 +93,13 @@ body {
     border: none;
     background: transparent;
     cursor: pointer;
-    z-index: 5;
+    z-index: 20;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: transform 0.25s ease;
+    pointer-events: auto;
+    touch-action: manipulation;
 }
 
 .shell:hover {
@@ -130,7 +135,7 @@ body {
     top: calc(90.2% - 17px);
 }
 
-/* Seashell artwork */
+/* SHELL ARTWORK */
 
 .shell-art {
     --shell-colour: #e8a5b6;
@@ -184,6 +189,7 @@ body {
         linear-gradient(84deg, transparent 46%, rgba(255,255,255,0.7) 48%, rgba(130,83,75,0.22) 51%, transparent 54%),
         linear-gradient(68deg, transparent 46%, rgba(255,255,255,0.7) 48%, rgba(130,83,75,0.22) 51%, transparent 54%),
         linear-gradient(52deg, transparent 46%, rgba(255,255,255,0.7) 48%, rgba(130,83,75,0.22) 51%, transparent 54%);
+
     opacity: 0.9;
 }
 
@@ -211,7 +217,7 @@ body {
     pointer-events: none;
 }
 
-/* Bottle */
+/* BOTTLE */
 
 .bottle-area {
     position: absolute;
@@ -220,6 +226,14 @@ body {
     width: 165px;
     height: 270px;
     z-index: 8;
+    pointer-events: none;
+}
+
+.bottle,
+.bottle-mouth,
+.bottle-cork,
+.bottle-label {
+    pointer-events: none;
 }
 
 .bottle {
@@ -368,7 +382,7 @@ body {
     text-shadow: 0 2px 5px rgba(0,0,0,0.5);
 }
 
-/* Completion */
+/* COMPLETION */
 
 .completion-screen {
     position: absolute;
@@ -381,7 +395,9 @@ body {
     z-index: 100;
 }
 
-.completion-screen.show { display: flex; }
+.completion-screen.show {
+    display: flex;
+}
 
 .completion-card {
     width: min(90%,390px);
@@ -434,4 +450,6 @@ body {
     transition: background 0.2s ease;
 }
 
-#continueButton:hover { background: #805b3e; }
+#continueButton:hover {
+    background: #805b3e;
+}
