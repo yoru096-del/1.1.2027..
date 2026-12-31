@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Piece of Us</title>
+    <link rel="stylesheet" href="../static/css/puzzle.css">
+    <script src="../static/js/puzzle.js" defer></script>
+</head>
+<body>
+    <main class="puzzle-page">
+        <header class="puzzle-header">
+            <p class="eyebrow">A LITTLE MEMORY GAME</p>
+            <h1>A Piece of Us</h1>
+            <p class="subtitle">Every piece brings us closer.</p>
+        </header>
+
+        <section class="puzzle-container">
+            <div class="progress-area">
+                <span>YOUR PUZZLE</span>
+                <span id="progressCount">0 / 20</span>
+            </div>
+
+            <div class="puzzle-board" id="puzzleBoard"></div>
+
+            <div class="tray-heading">
+                <span>SHUFFLED PIECES</span>
+                <span>20 PIECES</span>
+            </div>
+
+            <div class="piece-tray" id="pieceTray"></div>
+
+            <p class="puzzle-instruction" id="puzzleInstruction">
+                Drag each little piece into its correct position.
+            </p>
+        </section>
+
+        <section class="completion-screen" id="completionScreen">
+            <div class="completion-card">
+                <div class="completion-icon">✧</div>
+                <p class="completion-small">A LITTLE MEMORY FOR YOU</p>
+                <h2>We Found Each Other!</h2>
+                <p>You've put all the pieces together.</p>
+                <p class="completion-note">
+                    Every little piece has its own place.
+                </p>
+                <button id="continueButton">Continue ♡</button>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

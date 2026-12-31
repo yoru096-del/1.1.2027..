@@ -1,0 +1,437 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    overflow: hidden;
+    background: #e9d7bd;
+}
+
+.game-page {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-header {
+    position: absolute;
+    top: 25px;
+    z-index: 10;
+    text-align: center;
+    color: #fffaf0;
+    text-shadow: 0 2px 8px rgba(50, 35, 20, 0.4);
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 9px;
+}
+
+.game-header h1 {
+    font-size: clamp(25px, 4vw, 38px);
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.beach {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 550px;
+    overflow: hidden;
+    background-image: url("../images/beach.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.game-counter {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    z-index: 10;
+    padding: 10px 17px;
+    border-radius: 30px;
+    background: rgba(255, 250, 240, 0.85);
+    color: #76543c;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+}
+
+.game-instruction {
+    position: absolute;
+    top: 95px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    white-space: nowrap;
+    color: white;
+    font-size: 15px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.shell {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease;
+}
+
+.shell:hover {
+    transform: scale(1.12);
+}
+
+.shell:disabled {
+    pointer-events: none;
+}
+
+.shell-one {
+    left: calc(15.3% - 17px);
+    top: calc(69.4% - 17px);
+}
+
+.shell-two {
+    left: calc(32.1% - 17px);
+    top: calc(67.9% - 17px);
+}
+
+.shell-three {
+    left: calc(55.1% - 17px);
+    top: calc(67.1% - 17px);
+}
+
+.shell-four {
+    left: calc(91.3% - 17px);
+    top: calc(59.3% - 17px);
+}
+
+.shell-five {
+    left: calc(33% - 17px);
+    top: calc(90.2% - 17px);
+}
+
+/* Seashell artwork */
+
+.shell-art {
+    --shell-colour: #e8a5b6;
+    position: relative;
+    display: block;
+    width: 20px;
+    height: 17px;
+    flex-shrink: 0;
+    border-radius: 48% 48% 38% 38%;
+
+    clip-path: polygon(
+        50% 100%, 39% 88%, 25% 78%, 13% 65%,
+        5% 49%, 0% 32%, 6% 17%, 18% 7%,
+        32% 10%, 50% 0%, 68% 10%, 82% 7%,
+        94% 17%, 100% 32%, 95% 49%, 87% 65%,
+        75% 78%, 61% 88%
+    );
+
+    background:
+        radial-gradient(
+            ellipse at 32% 18%,
+            rgba(255,255,255,0.95),
+            transparent 38%
+        ),
+        linear-gradient(
+            115deg,
+            rgba(255,255,255,0.55),
+            transparent 42%,
+            rgba(91,53,43,0.24)
+        ),
+        linear-gradient(
+            180deg,
+            var(--shell-colour),
+            color-mix(in srgb, var(--shell-colour), #8b5c55 25%)
+        );
+
+    filter: drop-shadow(1px 2px 2px rgba(50,35,25,0.38));
+}
+
+.shell-art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(164deg, transparent 46%, rgba(255,255,255,0.75) 48%, rgba(130,83,75,0.25) 51%, transparent 54%),
+        linear-gradient(148deg, transparent 46%, rgba(255,255,255,0.7) 48%, rgba(130,83,75,0.22) 51%, transparent 54%),
+        linear-gradient(132deg, transparent 46%, rgba(255,255,255,0.7) 48%, rgba(130,83,75,0.22) 51%, transparent 54%),
+        linear-gradient(116deg, transparent 46%, rgba(255,255,255,0.7) 48%, rgba(130,83,75,0.22) 51%, transparent 54%),
+        linear-gradient(100deg, transparent 46%, rgba(255,255,255,0.7) 48%, rgba(130,83,75,0.22) 51%, transparent 54%),
+        linear-gradient(84deg, transparent 46%, rgba(255,255,255,0.7) 48%, rgba(130,83,75,0.22) 51%, transparent 54%),
+        linear-gradient(68deg, transparent 46%, rgba(255,255,255,0.7) 48%, rgba(130,83,75,0.22) 51%, transparent 54%),
+        linear-gradient(52deg, transparent 46%, rgba(255,255,255,0.7) 48%, rgba(130,83,75,0.22) 51%, transparent 54%);
+    opacity: 0.9;
+}
+
+.shell-art::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 4px;
+    left: 11px;
+    top: 5px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.55);
+    filter: blur(1px);
+}
+
+.shell-pink { --shell-colour: #e9a5b7; }
+.shell-ivory { --shell-colour: #f0dfbd; }
+.shell-peach { --shell-colour: #e8a17b; }
+.shell-lilac { --shell-colour: #c2a8d5; }
+.shell-gold { --shell-colour: #d8b36e; }
+
+.flying-shell {
+    position: fixed;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+/* Bottle */
+
+.bottle-area {
+    position: absolute;
+    right: 7%;
+    bottom: 5%;
+    width: 165px;
+    height: 270px;
+    z-index: 8;
+}
+
+.bottle {
+    position: absolute;
+    bottom: 0;
+    left: 7px;
+    width: 150px;
+    height: 235px;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.65);
+    border-radius: 35% 35% 25% 25% / 17% 17% 12% 12%;
+    background: rgba(210,235,230,0.17);
+
+    box-shadow:
+        inset 8px 0 12px rgba(255,255,255,0.25),
+        inset -8px 0 12px rgba(255,255,255,0.18),
+        0 5px 15px rgba(45,40,30,0.2);
+}
+
+.bottle-mouth {
+    position: absolute;
+    left: 60px;
+    top: 0;
+    width: 45px;
+    height: 25px;
+    border: 2px solid rgba(255,255,255,0.7);
+    border-radius: 9px 9px 5px 5px;
+    background: rgba(210,235,230,0.35);
+    z-index: 10;
+}
+
+.bottle-cork {
+    position: absolute;
+    left: 67px;
+    top: -8px;
+    width: 31px;
+    height: 18px;
+    border-radius: 5px 5px 2px 2px;
+    background: linear-gradient(90deg, #9b6840, #d1a16b, #91613c);
+    z-index: 11;
+}
+
+.bottle-water {
+    position: absolute;
+    left: 0;
+    bottom: 20%;
+    width: 100%;
+    height: 58%;
+    background: linear-gradient(
+        180deg,
+        rgba(105,190,183,0.38),
+        rgba(63,157,158,0.48)
+    );
+    border-radius: 0 0 20% 20%;
+    z-index: 1;
+}
+
+.bottle-sand {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 25%;
+    background:
+        radial-gradient(ellipse at 20% 30%, #e7c78c 0 2px, transparent 3px),
+        radial-gradient(ellipse at 70% 50%, #b9945d 0 2px, transparent 3px),
+        radial-gradient(ellipse at 40% 70%, #f0d6a0 0 2px, transparent 3px),
+        linear-gradient(180deg, #d6b77f, #b99660);
+    z-index: 2;
+}
+
+.bottle-shells {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 25%;
+    z-index: 5;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bottle-shell {
+    position: absolute;
+    width: 30px;
+    height: 27px;
+}
+
+.bottle-shell:nth-child(1) {
+    left: 2%;
+    bottom: 2%;
+    transform: rotate(-18deg);
+}
+
+.bottle-shell:nth-child(2) {
+    left: 22%;
+    bottom: 3%;
+    transform: rotate(12deg);
+}
+
+.bottle-shell:nth-child(3) {
+    left: 42%;
+    bottom: 2%;
+    transform: rotate(-8deg);
+}
+
+.bottle-shell:nth-child(4) {
+    left: 62%;
+    bottom: 3%;
+    transform: rotate(17deg);
+}
+
+.bottle-shell:nth-child(5) {
+    left: 82%;
+    bottom: 2%;
+    transform: rotate(-14deg);
+}
+
+.bottle-shine {
+    position: absolute;
+    top: 18%;
+    width: 5px;
+    height: 60%;
+    background: rgba(255,255,255,0.35);
+    border-radius: 50%;
+    z-index: 7;
+}
+
+.shine-left { left: 13px; }
+
+.shine-right {
+    right: 13px;
+    width: 3px;
+    opacity: 0.6;
+}
+
+.bottle-label {
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: white;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+/* Completion */
+
+.completion-screen {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(35,45,40,0.35);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+}
+
+.completion-screen.show { display: flex; }
+
+.completion-card {
+    width: min(90%,390px);
+    padding: 38px 28px;
+    text-align: center;
+    background: #fff9ee;
+    color: #795b43;
+    border-radius: 5px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+}
+
+.completion-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #c59c64;
+}
+
+.completion-small {
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.completion-card h2 {
+    font-size: 32px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.completion-card p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.completion-note {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+#continueButton {
+    margin-top: 25px;
+    padding: 12px 35px;
+    border: none;
+    background: #a77c57;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#continueButton:hover { background: #805b3e; }
